@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — ภารกิจลดคาร์บอนส่วนบุคคล คำแนะนำจาก AI">
+    <title>ภารกิจ — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/advice.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="advice-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>⚔️ กระดานภารกิจ</h1>
+                <p>ทำภารกิจลดคาร์บอนเพื่อรับ XP และเหรียญ!</p>
+            </div>
+
+            <!-- Behavior Summary -->
+            <div class="behavior-summary reveal">
+                <div class="behavior-item">
+                    <span class="b-icon">🌍</span>
+                    <span class="b-value" id="behaviorCarbon">— kg/วัน</span>
+                    <span class="b-label">เฉลี่ย CO₂/วัน</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">🍽️</span>
+                    <span class="b-value" id="behaviorFood">—</span>
+                    <span class="b-label">อาหารที่ทานบ่อย</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">🚗</span>
+                    <span class="b-value" id="behaviorTransport">—</span>
+                    <span class="b-label">เดินทางบ่อยที่สุด</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">⚡</span>
+                    <span class="b-value" id="behaviorElec">— kWh/วัน</span>
+                    <span class="b-label">เฉลี่ยไฟฟ้า/วัน</span>
+                </div>
+            </div>
+
+            <!-- Quest Board -->
+            <div class="quest-board">
+                <div class="quest-board-header reveal">
+                    <h2>📋 ภารกิจที่รอคุณ</h2>
+                    <div class="quest-tabs">
+                        <button class="quest-tab active" data-tab="all">ทั้งหมด</button>
+                        <button class="quest-tab" data-tab="active">กำลังทำ</button>
+                        <button class="quest-tab" data-tab="completed">สำเร็จ</button>
+                        <button class="quest-tab" data-tab="transport">🚗</button>
+                        <button class="quest-tab" data-tab="food">🍽️</button>
+                        <button class="quest-tab" data-tab="energy">⚡</button>
+                        <button class="quest-tab" data-tab="special">⭐</button>
+                    </div>
+                </div>
+
+                <div class="quest-list reveal" id="questList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/advice.js"></script>
+</body>
+
+</html>

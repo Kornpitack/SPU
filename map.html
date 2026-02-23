@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — แผนที่แสดงจุดปัญหาสิ่งแวดล้อมในชุมชน">
+    <title>แผนที่สิ่งแวดล้อม — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/map.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="map-page">
+        <div class="map-container">
+
+            <!-- Map Area -->
+            <div class="map-area">
+                <iframe id="mapFrame" title="แผนที่สิ่งแวดล้อม FreshEcoCleanFuture" allowfullscreen loading="lazy">
+                </iframe>
+
+                <!-- Map Overlay Controls -->
+                <div class="map-overlay-controls">
+                    <button class="map-control-btn"
+                        onclick="document.getElementById('mapSidebar').classList.toggle('collapsed')"
+                        title="เปิด/ปิดแถบด้านข้าง">
+                        📋
+                    </button>
+                    <button class="map-control-btn"
+                        onclick="document.getElementById('mapFrame').src = document.getElementById('mapFrame').src"
+                        title="โหลดแผนที่ใหม่">
+                        🔄
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="map-sidebar" id="mapSidebar">
+                <div class="sidebar-header">
+                    <h2>🗺️ จุดปัญหาสิ่งแวดล้อม</h2>
+                    <button class="sidebar-toggle" id="sidebarToggle" title="ซ่อน">▶</button>
+                </div>
+
+                <div class="sidebar-content">
+                    <!-- Legend -->
+                    <div class="map-legend">
+                        <h4>สัญลักษณ์</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-dot red"></span>
+                                <span>วิกฤต — ต้องดำเนินการเร่งด่วน</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot orange"></span>
+                                <span>เตือน — ควรเฝ้าระวัง</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot yellow"></span>
+                                <span>ทั่วไป — ข้อมูลสิ่งแวดล้อม</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot green"></span>
+                                <span>ปลอดภัย — พื้นที่สีเขียว</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue Cards -->
+                    <h4
+                        style="font-size:var(--text-sm); color:var(--color-gray-600); text-transform:uppercase; letter-spacing:1px; margin-bottom:var(--space-3);">
+                        ปัญหาที่รายงาน</h4>
+                    <div class="issue-cards" id="issueCards">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/map.js"></script>
+</body>
+
+</html>
